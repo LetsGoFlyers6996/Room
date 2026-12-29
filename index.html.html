@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ночная комната</title>
+<style>
+:root{color-scheme:dark;--sofa:#8a5a44;--lamp:#ffd08a;--deck:#6e452c}
+*{box-sizing:border-box}
+body{margin:0;background:#1b130f;color:#eadbc6;font-family:system-ui,sans-serif;text-align:center;
+padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+svg{display:block;width:100%;max-width:440px;margin:auto}
+.row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:4px 10px}
+button{border:0;border-radius:12px;padding:10px 12px;background:#3a2a20;color:inherit;font:inherit}
+button[aria-pressed=true]{background:#8a6444}
+#notes{opacity:0;fill:#eadbc6;font-size:16px}
+.on #notes{animation:float 2s ease-out infinite}
+@keyframes float{0%{opacity:0;transform:translateY(8px)}30%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+[hidden]{display:none}
+#menu,#room{max-width:440px;margin:auto}
+#menu{padding:12px}
+.card{display:block;width:100%;margin:0 0 10px;padding:16px;text-align:left}
+input[type=text]{width:100%;padding:12px;border-radius:12px;border:0;background:#2e1f17;color:inherit;font:inherit;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div id="menu">
+  <h2>Мои комнаты</h2>
+  <div id="list"></div>
+  <input type="text" id="who" placeholder="Кого пригласить? Напиши имя" maxlength="30">
+  <div class="row"><button data-new="pair">＋ 💞 Моя пара</button><button data-new="friends">＋ 🤝 Мой друг</button></div>
+</div>
+<div id="room" hidden>
+<div class="row"><button id="back">← Комнаты</button><b id="title" style="align-self:center"></b></div>
+<svg viewBox="0 0 400 340" role="img" aria-label="Ночная комната с двумя людьми">
+  <defs><radialGradient id="glow">
+    <stop offset="0" style="stop-color:var(--lamp);stop-opacity:.45"/>
+    <stop offset="1" style="stop-color:var(--lamp);stop-opacity:0"/>
+  </radialGradient></defs>
+  <rect width="400" height="260" fill="#4a3529"/>
+  <path d="M25 0V260M75 0V260M125 0V260M175 0V260M225 0V260M275 0V260M325 0V260M375 0V260" stroke="#ffffff08" stroke-width="18"/>
+  <rect y="260" width="400" height="80" fill="#2e1f17"/>
+  <path d="M0 278H400M0 300H400M0 322H400M90 260v18M250 278v22M140 300v22M330 322v18" stroke="#1c120d"/>
+  <rect y="255" width="400" height="6" fill="#7a5c45"/>
+  <!-- окно и шторы -->
+  <rect x="150" y="50" width="100" height="90" rx="4" fill="#141a33" stroke="#b89a78" stroke-width="5"/>
+  <path d="M200 50v90M150 95h100" stroke="#b89a78" stroke-width="3"/>
+  <circle cx="226" cy="72" r="10" fill="#f3e6c4"/>
+  <g fill="#f3e6c4"><circle cx="165" cy="64" r="1.3"/><circle cx="185" cy="82" r="1"/><circle cx="170" cy="118" r="1.2"/><circle cx="232" cy="120" r="1"/></g>
+  <path d="M136 40h30q-6 60-22 110h-8zM264 40h-30q6 60 22 110h8z" fill="#9c7a5b"/>
+  <path d="M130 40h140" stroke="#d8bf9b" stroke-width="3"/>
+  <!-- гирлянда, картина, полка, растение -->
+  <path d="M0 12Q100 40 200 14T400 12" fill="none" stroke="#1c120d"/>
+  <g style="fill:var(--lamp)"><circle cx="40" cy="22" r="3"/><circle cx="90" cy="27" r="3"/><circle cx="150" cy="22" r="3"/><circle cx="250" cy="20" r="3"/><circle cx="310" cy="25" r="3"/><circle cx="360" cy="21" r="3"/></g>
+  <rect x="80" y="80" width="38" height="46" fill="#d8bf9b" stroke="#2e1f17" stroke-width="3"/>
+  <path d="M85 118l12-20 8 10 5-7 4 17z" fill="#8a6444"/>
+  <path d="M290 110h85" stroke="#b89a78" stroke-width="5"/>
+  <path d="M298 108V88h7v20zm9 0V92h8v16zm10 0V85h6v23z" fill="#c9a77f"/>
+  <path d="M355 108l-4-14h18l-4 14z" fill="#a35f43"/>
+  <path d="M360 94q-14-4-12-18 12 2 12 18q0-18 12-20 4 14-12 20" fill="#6f7a4a"/>
+  <ellipse cx="180" cy="296" rx="130" ry="22" fill="#a88a6a" opacity=".45"/>
+  <!-- торшер -->
+  <circle cx="45" cy="165" r="85" fill="url(#glow)"/>
+  <path d="M45 170v100M33 271h24" stroke="#c9a77f" stroke-width="3"/>
+  <path d="M34 150h22l9 22H25z" style="fill:var(--lamp)"/>
+  <!-- диван -->
+  <g style="fill:var(--sofa)">
+    <rect x="95" y="197" width="150" height="50" rx="14"/>
+    <rect x="102" y="232" width="136" height="30" rx="7" stroke="#0004" stroke-width="2"/>
+    <rect x="84" y="218" width="24" height="46" rx="10"/>
+    <rect x="232" y="218" width="24" height="46" rx="10"/>
+  </g>
+  <path d="M170 236v24" stroke="#0004" stroke-width="2"/>
+  <path d="M94 264v8M246 264v8" stroke="#1c120d" stroke-width="5"/>
+  <rect x="110" y="214" width="24" height="20" rx="6" fill="#d8bf9b" transform="rotate(-12 122 224)"/>
+  <!-- столик и проигрыватель сбоку -->
+  <path d="M290 244h72M296 244l-4 28M356 244l4 28" stroke="#b89a78" stroke-width="4"/>
+  <rect x="298" y="227" width="56" height="15" rx="3" style="fill:var(--deck)"/>
+  <rect x="304" y="223" width="36" height="3" rx="1.5" fill="#100b09"/>
+  <path d="M348 226v-8l-13 5" fill="none" stroke="#e5d8c5" stroke-width="2"/>
+  <path d="M298 227l-6-30h56l6 30" fill="#fff1" stroke="#e5d8c555"/>
+  <circle cx="307" cy="235" r="2" fill="#e5d8c5"/><circle cx="315" cy="235" r="2" fill="#e5d8c5"/>
+  <g id="people"></g>
+  <text id="notes" x="315" y="190">♪ ♫</text>
+</svg>
+
+<div class="row">
+  <button id="hair">💇 Причёска</button>
+  <button id="top">👕 Одежда</button>
+  <button id="pose">🧍 Сменить позу</button>
+</div>
+<div class="row">
+  <button data-key="sofa">🛋 Диван</button>
+  <button data-key="lamp">💡 Свет</button>
+  <button data-key="deck">📀 Проигрыватель</button>
+</div>
+<div class="row"><button id="pick">🎵 Выбрать трек</button><button id="play">▶️ / ⏸</button></div>
+<input type="file" id="file" accept="audio/*" hidden>
+<audio id="audio"></audio>
+</div>
+
+<script>
+const skin = '#e8b996';
+const A = {top: '#56708a', hair: '#2b1a12', long: false};
+const B = {top: '#c9736b', hair: '#6a3a22', long: true};
+const line = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+function head(x, y, p, tilt = 0) {
+  return `<g transform="rotate(${tilt} ${x} ${y + 9})">` +
+    (p.long ? `<path d="M${x-12} ${y+16}q-3-30 12-30t12 30z" fill="${p.hair}"/>` : '') +
+    `<circle cx="${x}" cy="${y}" r="10" fill="${skin}"/>` +
+    `<path d="M${x-10} ${y}q0-13 10-12t10 12q-10-3-14-8q-1 6-6 8" fill="${p.hair}"/>` +
+    line(`M${x-5} ${y+1}h2M${x+3} ${y+1}h2M${x-3} ${y+5}q3 2 6 0`, '#3a241a', 1.3) + '</g>';
+}
+// y - уровень сиденья
+function sit(x, y, p, tilt) {
+  return line(`M${x-6} ${y}l-2 8v22M${x+6} ${y}l2 8v22`, '#33302f', 8) +
+    line(`M${x} ${y-24}v20`, p.top, 22) +
+    line(`M${x-11} ${y-23}l-4 14 9 7M${x+11} ${y-23}l4 14-9 7`, p.top, 6) +
+    head(x, y - 40, p, tilt);
+}
+// y - уровень пола
+function stand(x, y, p, tilt) {
+  return line(`M${x-6} ${y}l2-30M${x+6} ${y}l-2-30`, '#33302f', 8) +
+    line(`M${x} ${y-54}v22`, p.top, 21) +
+    line(`M${x-11} ${y-53}l-6 22M${x+11} ${y-53}l6 22`, p.top, 6) +
+    head(x, y - 70, p, tilt);
+}
+// на коленях, ножки свешены вбок
+function lap(x, y, p) {
+  return line(`M${x} ${y}h24l4 24M${x} ${y+5}h19l3 24`, '#33302f', 7) +
+    line(`M${x-2} ${y-23}l2 19`, p.top, 19) +
+    head(x - 3, y - 39, p, -12) +
+    line(`M${x-6} ${y-20}l-16-5`, p.top, 6);
+}
+
+const poses = {
+  pair: [
+    () => sit(152, 243, A, 8) + lap(174, 234, B) + line('M160 222q14 18 30 6', A.top, 6),
+    () => sit(155, 244, A, 9) + sit(181, 244, B, -18) + line('M163 222q18-10 30 6', A.top, 6),
+    () => stand(160, 298, A, 8) + stand(188, 298, B, -8) + line('M168 250l14 10M180 248l-14 4', skin, 4)
+  ],
+  friends: [
+    () => sit(135, 244, A) + sit(205, 244, B),
+    () => sit(140, 244, A, -6) + stand(275, 290, B, 8),
+    () => sit(130, 286, A) + sit(215, 286, B)
+  ]
+};
+const colors = {
+  sofa: ['#8a5a44', '#b39272', '#5e4636', '#77704f'],
+  lamp: ['#ffd08a', '#ffae70', '#fff0c8', '#ff9d8a'],
+  deck: ['#6e452c', '#c4a580', '#2f2622', '#8c5a3c']
+};
+const room = (name, rel) => ({name, rel, pose: 0, sofa: 0, lamp: 0, deck: 0});
+let data = {rooms: [room('Любимый человек', 'pair'), room('Лучший друг', 'friends')],
+  hair: 0, top: 0, open: null, playing: false};
+try { Object.assign(data, JSON.parse(localStorage.getItem('rooms'))); } catch (e) {}
+const tops = ['#56708a', '#6f7a4a', '#3f3a3a', '#d8bf9b'];
+const hairs = [['#2b1a12', false], ['#2b1a12', true], ['#c99a55', false], ['#8a3b22', true]];
+let state = data.rooms[0];
+
+const $ = id => document.getElementById(id);
+function save() {
+  try { localStorage.setItem('rooms', JSON.stringify(data)); } catch (e) {}
+}
+function paint() {
+  for (const key in colors)
+    document.documentElement.style.setProperty('--' + key, colors[key][state[key]]);
+  A.top = tops[data.top];
+  [A.hair, A.long] = hairs[data.hair];
+  $('people').innerHTML = poses[state.rel][state.pose % poses[state.rel].length]();
+  save();
+}
+function show(i) {
+  data.open = i;
+  state = data.rooms[i];
+  $('title').textContent = state.name;
+  $('menu').hidden = true;
+  $('room').hidden = false;
+  paint();
+}
+function menu() {
+  $('menu').hidden = false;
+  $('room').hidden = true;
+  $('list').replaceChildren(...data.rooms.map((r, i) => {
+    const b = document.createElement('button');
+    b.className = 'card';
+    b.textContent = (r.rel === 'pair' ? '💞 ' : '🤝 ') + r.name +
+      (data.playing && data.open === i ? '  ♪ играет' : '');
+    b.onclick = () => show(i);
+    return b;
+  }));
+}
+document.querySelectorAll('[data-key]').forEach(b => b.onclick = () => {
+  state[b.dataset.key] = (state[b.dataset.key] + 1) % 4; paint();
+});
+document.querySelectorAll('[data-new]').forEach(b => b.onclick = () => {
+  const name = $('who').value.trim();
+  if (!name) return $('who').focus();
+  data.rooms.push(room(name, b.dataset.new));
+  $('who').value = '';
+  show(data.rooms.length - 1);
+});
+$('pose').onclick = () => { state.pose = (state.pose + 1) % poses[state.rel].length; paint(); };
+$('hair').onclick = () => { data.hair = (data.hair + 1) % hairs.length; paint(); };
+$('top').onclick = () => { data.top = (data.top + 1) % tops.length; paint(); };
+$('back').onclick = menu;
+
+const audio = $('audio'), file = $('file');
+$('pick').onclick = () => file.click();
+file.onchange = () => {
+  if (!file.files[0]) return;
+  audio.src = URL.createObjectURL(file.files[0]);
+  audio.play();
+};
+$('play').onclick = () => {
+  if (!audio.src) return file.click();
+  audio.paused ? audio.play() : audio.pause();
+};
+function playing(on) {
+  data.playing = on;
+  document.body.classList.toggle('on', on);
+  save();
+}
+audio.onplay = () => playing(true);
+audio.onpause = () => playing(false);
+
+// если что-то играло, сразу открываем ту комнату
+if (data.playing && data.rooms[data.open]) {
+  document.body.classList.add('on');
+  show(data.open);
+} else menu();
+</script>
+</body>
+</html>
